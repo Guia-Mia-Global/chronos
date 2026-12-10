@@ -11,7 +11,8 @@ const run = (args: string[], env: Record<string, string> = {}) =>
   spawnSync(process.execPath, [BIN, ...args], { cwd: dir, encoding: "utf8", env: { ...process.env, ...env } });
 const PASS = { CHRONOS_PASSPHRASE: "correct horse battery staple" };
 
-describe("chronos CLI (offline parts)", () => {
+// Each test spawns real chronos processes that derive keys with scrypt (N=2^17), which is slow on CI runners.
+describe("chronos CLI (offline parts)", { timeout: 60_000 }, () => {
   it("keygen encrypts the identity; seal (2-of-2) → inspect → open while locked exits 3", () => {
     const a = run(["keygen", "-o", "a.key", "-l", "alice"], PASS);
     const b = run(["keygen", "-o", "b.key", "-l", "bob"], PASS);
