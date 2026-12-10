@@ -1,0 +1,64 @@
+{
+  "name": "@guiamia/chronos-contracts",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "GMG Chronos smart contracts: BLS beacon oracle (EIP-2537), capsule registry, sealed-bid auction, digital will",
+  "license": "MIT",
+  "keywords": [
+    "solidity",
+    "eip-2537",
+    "bls12-381",
+    "sealed-bid-auction",
+    "commit-reveal"
+  ],
+  "homepage": "https://github.com/Guia-Mia-Global/chronos/tree/HEAD/packages/contracts#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guia-Mia-Global/chronos.git",
+    "directory": "packages/contracts"
+  },
+  "bugs": {
+    "url": "https://github.com/Guia-Mia-Global/chronos/issues"
+  },
+  "scripts": {
+    "build": "hardhat compile && node scripts/export-abis.mjs",
+    "test": "hardhat test",
+    "abis": "hardhat compile && node scripts/export-abis.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@guiamia/chronos-core": "workspace:*",
+    "@nomicfoundation/hardhat-ignition": "^3.1.10",
+    "@nomicfoundation/hardhat-ignition-viem": "^3.1.6",
+    "@nomicfoundation/hardhat-keystore": "^3.1.3",
+    "@nomicfoundation/hardhat-network-helpers": "^3.0.12",
+    "@nomicfoundation/hardhat-node-test-runner": "^3.1.3",
+    "@nomicfoundation/hardhat-toolbox-viem": "^5.0.7",
+    "@nomicfoundation/hardhat-verify": "^3.1.5",
+    "@nomicfoundation/hardhat-viem": "^3.1.0",
+    "@nomicfoundation/hardhat-viem-assertions": "^3.1.5",
+    "@nomicfoundation/ignition-core": "^3.1.12",
+    "@types/node": "^24.19.4",
+    "hardhat": "^3.23.0",
+    "typescript": "^6.0.3",
+    "viem": "^2.58.8"
+  },
+  "exports": {
+    "./abis": {
+      "types": "./abis/index.d.ts",
+      "default": "./abis/index.js"
+    },
+    "./abis/*.json": "./abis/*.json"
+  },
+  "files": [
+    "abis",
+    "contracts",
+    "!contracts/test"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
