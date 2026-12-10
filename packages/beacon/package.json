@@ -1,0 +1,59 @@
+{
+  "name": "@guiamia/chronos-beacon",
+  "version": "0.1.0",
+  "description": "Reference beacon node for GMG Chronos: run your own threshold-BLS time authority (DKG ceremony, threshold signing, HTTP node)",
+  "license": "MIT",
+  "keywords": [
+    "randomness-beacon",
+    "threshold-bls",
+    "dkg",
+    "bls12-381"
+  ],
+  "homepage": "https://github.com/Guia-Mia-Global/chronos/tree/HEAD/packages/beacon#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guia-Mia-Global/chronos.git",
+    "directory": "packages/beacon"
+  },
+  "bugs": {
+    "url": "https://github.com/Guia-Mia-Global/chronos/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "chronos-beacon": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@guiamia/chronos-core": "workspace:*",
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0",
+    "commander": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
