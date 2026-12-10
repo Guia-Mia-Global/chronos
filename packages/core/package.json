@@ -1,0 +1,61 @@
+{
+  "name": "@guiamia/chronos-core",
+  "version": "0.1.0",
+  "description": "GMG Chronos protocol SDK: time-locked capsules on threshold-BLS beacon networks, with recipient, threshold and on-chain policies",
+  "license": "MIT",
+  "keywords": [
+    "time-lock",
+    "timelock-encryption",
+    "threshold-bls",
+    "bls12-381",
+    "identity-based-encryption",
+    "post-quantum",
+    "ml-kem",
+    "x-wing"
+  ],
+  "homepage": "https://github.com/Guia-Mia-Global/chronos/tree/HEAD/packages/core#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guia-Mia-Global/chronos.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/Guia-Mia-Global/chronos/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:live": "CHRONOS_LIVE=1 vitest run test/live.test.ts"
+  },
+  "dependencies": {
+    "@noble/ciphers": "^1.3.0",
+    "@noble/curves": "^1.9.7",
+    "@noble/hashes": "^1.8.0",
+    "@noble/post-quantum": "^0.8.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
