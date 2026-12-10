@@ -1,0 +1,27 @@
+{
+  "name": "chronos",
+  "private": true,
+  "version": "0.1.0",
+  "description": "GMG Chronos: programmable time-lock protocol on threshold-BLS beacon networks, with smart contracts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guia-Mia-Global/chronos.git"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "packageManager": "pnpm@11.3.0",
+  "scripts": {
+    "build": "pnpm -r --filter ./packages/** build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "chronos": "node packages/cli/dist/index.js",
+    "chronos-beacon": "node packages/beacon/dist/cli.js",
+    "test:live": "pnpm --filter @guiamia/chronos-core test:live",
+    "web": "pnpm --filter @guiamia/chronos-web dev"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}

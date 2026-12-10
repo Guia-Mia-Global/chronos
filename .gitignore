@@ -1,0 +1,15 @@
+node_modules
+dist
+coverage
+.env
+*.key
+*.chronos
+!examples/**/*.chronos
+packages/contracts/artifacts
+packages/contracts/cache
+packages/contracts/types
+packages/contracts/ignition/deployments/chain-31337
+*.state.json
+*.state.json.tmp
+node-*.json
+*.part
