@@ -1,0 +1,56 @@
+{
+  "name": "@guiamia/chronos-keeper",
+  "version": "0.1.0",
+  "description": "Permissionless GMG Chronos relayer: submits beacons on-chain and reveals public capsules and sealed bids once their round is reached",
+  "license": "MIT",
+  "keywords": [
+    "relayer",
+    "keeper",
+    "time-lock",
+    "ethereum"
+  ],
+  "homepage": "https://github.com/Guia-Mia-Global/chronos/tree/HEAD/packages/keeper#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guia-Mia-Global/chronos.git",
+    "directory": "packages/keeper"
+  },
+  "bugs": {
+    "url": "https://github.com/Guia-Mia-Global/chronos/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "chronos-keeper": "./dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/cli.js"
+  },
+  "dependencies": {
+    "@guiamia/chronos-contracts": "workspace:*",
+    "@guiamia/chronos-core": "workspace:*",
+    "viem": "^2.58.8"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
