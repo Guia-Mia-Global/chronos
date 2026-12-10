@@ -1,0 +1,48 @@
+{
+  "name": "@guiamia/chronos-cli",
+  "version": "0.1.0",
+  "description": "chronos: command line for GMG Chronos time-locked capsules",
+  "license": "MIT",
+  "keywords": [
+    "time-lock",
+    "timelock-encryption",
+    "cli",
+    "post-quantum"
+  ],
+  "homepage": "https://github.com/Guia-Mia-Global/chronos/tree/HEAD/packages/cli#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Guia-Mia-Global/chronos.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/Guia-Mia-Global/chronos/issues"
+  },
+  "type": "module",
+  "bin": {
+    "chronos": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@guiamia/chronos-core": "workspace:*",
+    "commander": "^14.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
