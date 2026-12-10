@@ -38,7 +38,7 @@ export function App() {
     <div className="mx-auto flex min-h-screen max-w-[1240px] flex-col px-4 sm:px-8">
       <header className="flex flex-col gap-6 pt-8 pb-6 md:flex-row md:items-center md:justify-between">
         <a href="#/seal" className="flex items-center gap-4" aria-label="GMG Chronos, home">
-          <img src="/gmg-logo.webp" alt="GuíaMía Global" className="h-12 w-auto" />
+          <img src={`${import.meta.env.BASE_URL}gmg-logo.webp`} alt="GuíaMía Global" className="h-12 w-auto" />
           <span className="border-l border-line pl-4 font-display text-3xl text-fg md:text-4xl">Chronos</span>
         </a>
         <Dial size={140} />
